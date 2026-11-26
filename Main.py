@@ -2,20 +2,21 @@ import yfinance as yf
 
 # STEP 1: Ask for two stocks and get their data
 while True:
-    a = input("Enter the first stock: ").strip().upper()
-    b = input("Enter the second stock: ").strip().upper()
+    ticker1 = input("Enter the first stock: ").strip().upper()
+    ticker2 = input("Enter the second stock: ").strip().upper()
 
-    if a == "" or b == "" or a == b:
+    if ticker1 == "" or ticker2 == "" or ticker1 == ticker2:
         print("Please enter two different stock tickers.")
         continue
 
     try:
-        s1 = yf.Ticker(a)
-        s2 = yf.Ticker(b)
-        info1 = s1.info
-        info2 = s2.info
+        stock1 = yf.Ticker(ticker1)
+        stock2 = yf.Ticker(ticker2)
+        info1 = stock1.info
+        info2 = stock2.info
     except Exception:
         print("Could not get stock data. Please try again.")
+        print("Try Connecting to WIFI!")
         continue
 
     t_pe1 = info1.get("trailingPE")
@@ -40,13 +41,16 @@ while True:
 print("Stock data loaded successfully!")
 
 
-# STEP 2: Show a comparison table
+# STEP 2: Show ticker1 comparison table
 
 div1 = info1.get("dividendYield")
 div2 = info2.get("dividendYield")
 
 
-# Ignore suspicious or missing values
+# Yahoo Finance returned an unrealistic dividend yield
+# for SONY during testing, so yields above 20% are
+# excluded as a precaution in this version.
+
 if div1 is not None and (div1 < 0 or div1 > 20):
     div1 = None
 
@@ -64,7 +68,7 @@ if div2 is None:
 else:
     div_text2 = f"{div2:.2f}%"
 
-print(f"\n{'Metric':<20}{a:>12}{b:>12}")
+print(f"\n{'Metric':<20}{ticker1:>12}{ticker2:>12}")
 print("-" * 44)
 
 print(f"{'Trailing P/E':<20}{t_pe1:>12.2f}{t_pe2:>12.2f}")
@@ -119,8 +123,8 @@ if choice == "yes":
     else:
         print("Dividend data unavailable, skipping dividend comparison.")
 
-print(f"\n{a} Score: {score1}")
-print(f"{b} Score: {score2}")
+print(f"\n{ticker1} Score: {score1}")
+print(f"{ticker2} Score: {score2}")
 
 
 # STEP 4: Generate final recommendation
@@ -128,13 +132,13 @@ print(f"{b} Score: {score2}")
 print("\n----- FINAL RECOMMENDATION -----")
 
 if score1 > score2:
-    print(f"Recommended Stock: {a}")
+    print(f"Recommended Stock: {ticker1}")
     print("Reasons:")
     for reason in reasons1:
         print("-", reason)
 
 elif score2 > score1:
-    print(f"Recommended Stock: {b}")
+    print(f"Recommended Stock: {ticker2}")
     print("Reasons:")
     for reason in reasons2:
         print("-", reason)
