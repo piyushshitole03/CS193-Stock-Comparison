@@ -121,3 +121,27 @@ if choice == "yes":
 
 print(f"\n{a} Score: {score1}")
 print(f"{b} Score: {score2}")
+
+
+# STEP 4: Generate final recommendation
+
+print("\n----- FINAL RECOMMENDATION -----")
+
+if score1 > score2:
+    print(f"Recommended Stock: {a}")
+    print("Reasons:")
+    for reason in reasons1:
+        print("-", reason)
+
+elif score2 > score1:
+    print(f"Recommended Stock: {b}")
+    print("Reasons:")
+    for reason in reasons2:
+        print("-", reason)
+
+else:
+    print("Both stocks have the same score.")
+    print("No clear winner based on these metrics.")
+
+print("\nThis comparison is for educational purposes only.")
+
