@@ -149,7 +149,7 @@ updates its data.
 - [x] Implement a rules-based stock recommendation system.
 - [x] Include an optional dividend preference.
 - [x] Test the complete application and update documentation.
-- [ ] Finalize project documentation.
+- [x] Finalize project documentation.
 - [ ] Record project demonstration video.
 
 ### Additional Schedule Feature
