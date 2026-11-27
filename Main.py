@@ -86,7 +86,7 @@ score2 = 0
 reasons1 = []
 reasons2 = []
 
-# Compare Trailing P/E (lower is better)
+#  Compare Trailing P/E (lower is better)
 if t_pe1 < t_pe2:
     score1 += 1
     reasons1.append("Lower Trailing P/E")
@@ -162,6 +162,8 @@ if chart_choice == "yes":
         if hist1.empty or hist2.empty:
             print("Historical stock data unavailable.")
         else:
+
+
             performance1 = hist1["Close"] / hist1["Close"].iloc[0] * 100
             performance2 = hist2["Close"] / hist2["Close"].iloc[0] * 100
 
@@ -173,6 +175,7 @@ if chart_choice == "yes":
             plt.ylabel("Performance (Base = 100)")
             plt.legend()
             plt.grid()
+            plt.margins(x=0)
             plt.show()
 
     except Exception:
