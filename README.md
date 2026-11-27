@@ -10,9 +10,9 @@ This project aims to simplify that decision by providing a structured comparison
 
 ## How It Works
 
-The Stock Comparison and Recommendation Tool will retrieve financial data for two user-selected stocks using Yahoo Finance through the Python `yfinance` library.
+The Stock Comparison and Recommendation Tool retrieves financial data for two user-selected stocks using Yahoo Finance through the Python `yfinance` library.
 
-My Minimum Viable Product (MVP) will include:
+My Minimum Viable Product (MVP) includes:
 
 1. **Stock Input:** Allow users to enter two stock ticker symbols through a Python command-line interface.
 2. **Financial Data Retrieval:** Use `yfinance` to retrieve trailing P/E ratios, forward P/E ratios, revenue growth, and dividend yields.
@@ -39,46 +39,94 @@ The system will accept two stock ticker symbols, retrieve their financial inform
 
 ## Setup
 
-**Status: Under Development**
-
-The following instructions cover the initial Python environment setup. Instructions for running the completed application will be added during development.
-
-**Prerequisites:**
+### Prerequisites
 
 - Python 3.12
 - Git
 - pip (Python package manager)
+- Active internet connection
 
-**Clone the repository:**
+### Clone the Repository
 
 ```bash
 git clone https://github.com/piyushshitole03/CS193-Stock-Comparison.git
 cd CS193-Stock-Comparison
 ```
 
-**Install the required Python library (Windows):**
+### Windows
+
+Install the required library:
 
 ```powershell
 py -3.12 -m pip install yfinance
 ```
 
-The financial data source has already been tested by retrieving financial metrics for Microsoft and dividend information for Amazon.
+Run the application:
 
-Additional instructions for running the completed application will be provided as development progresses.
+```powershell
+py -3.12 Main.py
+```
+
+### macOS and Linux
+
+Install the required library:
+
+```bash
+python3 -m pip install yfinance
+```
+
+Run the application:
+
+```bash
+python3 Main.py
+```
+
+**Note:** An active internet connection is required to
+retrieve financial data from Yahoo Finance.
 
 ## Usage
 
-**Status: Not Yet Implemented**
+Users are able to:
 
-Once developed, users will be able to:
+1. Start the application through the terminal.
+2. Enter two different stock ticker symbols.
+3. View the financial comparison table.
+4. Choose whether to prioritize dividends.
+5. Review the stock scores, recommendation, and reasons.
 
-1. Start the application through their terminal.
-2. Enter the ticker symbols of two stocks they wish to compare.
-3. Choose whether dividend income should influence the recommendation.
-4. View a comparison of trailing P/E, forward P/E, and revenue growth.
-5. Receive a stock recommendation with an explanation of the factors behind the decision.
+## Example Output
 
-Detailed execution instructions and sample outputs will be added once the MVP is functional.
+The following example compares Sony (SONY) and Microsoft (MSFT).
+
+```text
+Enter the first stock: SONY
+Enter the second stock: MSFT
+Stock data loaded successfully!
+
+Metric                      SONY        MSFT
+--------------------------------------------
+Trailing P/E               21.26       25.57
+Forward P/E                23.94       20.24
+Revenue Growth            10.30%      18.80%
+Dividend Yield             0.66%       0.80%
+
+Do you prioritize dividends? (yes/no): yes
+
+SONY Score: 1
+MSFT Score: 3
+
+----- FINAL RECOMMENDATION -----
+Recommended Stock: MSFT
+Reasons:
+- Lower Forward P/E
+- Higher Revenue Growth
+- Higher Dividend Yield
+
+This comparison is for educational purposes only.
+```
+
+**Note:** Financial metrics may change as Yahoo Finance
+updates its data.
 
 ## Roadmap
 
@@ -86,13 +134,15 @@ Detailed execution instructions and sample outputs will be added once the MVP is
 
 - [x] Set up the GitHub repository and initial project documentation.
 - [x] Test financial data retrieval using `yfinance`.
-- [ ] Implement financial data retrieval in the application.
-- [ ] Accept and validate two stock ticker symbols.
-- [ ] Display financial metrics in a readable comparison.
-- [ ] Handle invalid ticker symbols and missing financial data.
-- [ ] Implement a rules-based stock recommendation system.
-- [ ] Include an optional dividend preference.
-- [ ] Test the complete application and update documentation.
+- [x] Implement financial data retrieval in the application.
+- [x] Accept and validate two stock ticker symbols.
+- [x] Display financial metrics in a readable comparison.
+- [x] Handle invalid ticker symbols and missing financial data.
+- [x] Implement a rules-based stock recommendation system.
+- [x] Include an optional dividend preference.
+- [x] Test the complete application and update documentation.
+- [ ] Finalize project documentation.
+- [ ] Record project demonstration video.
 
 ### Version 2.0 — Future Improvements
 
@@ -110,18 +160,33 @@ The `docs/` directory contains the planning documents for this project, includin
 
 ## Current Development Status
 
-The project is currently in its planning and initial development stage. Financial data retrieval has been successfully tested using `yfinance`, but the complete stock comparison and recommendation system has not yet been implemented.
+Version 1.0 (MVP) has been implemented and tested.
+The application successfully retrieves financial data,
+validates stock inputs, displays financial comparisons,
+and generates recommendations using a rules-based
+scoring system.
+
+Future improvements are listed in the Version 2.0 roadmap.
 
 ## Limitations
+
 
 - Financial information depends on the availability and accuracy of Yahoo Finance data.
 - Certain companies may not have all financial indicators available.
 - Recommendations will be based on predefined rules rather than predictions of future stock performance.
 - Financial metrics alone cannot guarantee investment returns.
+- All selected metrics receive equal weight.
+- Comparing companies from different industries may produce misleading recommendations.
+- The application requires positive trailing and forward P/E ratios.
+- Dividend yields above 20% are excluded as a precaution against potentially inaccurate financial data.
+
+## Demo
+
+Video walkthrough coming soon.
 
 ## Disclaimer
 
-This application is being developed for educational purposes as part of CS 193 at Purdue University. Its recommendations are informational and should not be considered professional financial advice.
+This application was being developed for educational purposes as part of CS 193 at Purdue University. Its recommendations are informational and should not be considered professional financial advice.
 
 ## Author
 
