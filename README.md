@@ -150,7 +150,7 @@ updates its data.
 - [x] Include an optional dividend preference.
 - [x] Test the complete application and update documentation.
 - [x] Finalize project documentation.
-- [ ] Record project demonstration video.
+- [x] Record project demonstration video.
 
 ### Additional Schedule Feature
 
@@ -196,7 +196,7 @@ Future improvements are listed in the Version 2.0 roadmap.
 
 ## Demo
 
-Video walkthrough coming soon.
+[Watch the CS193 Final Project Video Walkthrough](https://www.youtube.com/watch?v=LsbVGa2TZy4)
 
 ## Disclaimer
 
