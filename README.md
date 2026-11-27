@@ -21,16 +21,20 @@ My Minimum Viable Product (MVP) includes:
 5. **Stock Recommendation:** Implement a rules-based scoring system to recommend a stock based on financial metrics and explain the reasoning behind the result.
 6. **Error Handling:** Handle invalid ticker symbols and missing financial information.
 
+### Additional Feature
+
+- **Stock Performance Visualization:** Users can optionally view a six-month historical stock performance comparison using Matplotlib. Both stocks are normalized to a starting value of 100 to compare their relative performance.
+
 ### System Architecture
 
 ![Stock Comparison System Diagram](docs/System%20Diagram.jpg)
 
-The system will accept two stock ticker symbols, retrieve their financial information from Yahoo Finance, compare the available metrics, and provide an investment recommendation based on predefined criteria.
+The system accepts two stock ticker symbols, retrieves their financial information from Yahoo Finance, compares the available metrics, and provides an investment recommendation based on predefined criteria. Users can also optionally view a six-month historical stock performance comparison.
 
 ## Tech Stack
 
 1. **Programming Language:** Python 3.12
-2. **Python Libraries:** `yfinance`
+2. **Python Libraries:** `yfinance`, `matplotlib`
 3. **External Data Source:** Yahoo Finance, accessed through `yfinance`
 4. **User Interface:** Command-Line Interface (CLI)
 5. **Development Environment:** VS Code / PyCharm
@@ -55,10 +59,10 @@ cd CS193-Stock-Comparison
 
 ### Windows
 
-Install the required library:
+Install the required libraries:
 
 ```powershell
-py -3.12 -m pip install yfinance
+py -3.12 -m pip install yfinance matplotlib
 ```
 
 Run the application:
@@ -69,10 +73,10 @@ py -3.12 Main.py
 
 ### macOS and Linux
 
-Install the required library:
+Install the required libraries:
 
 ```bash
-python3 -m pip install yfinance
+python3 -m pip install yfinance matplotlib
 ```
 
 Run the application:
@@ -81,8 +85,7 @@ Run the application:
 python3 Main.py
 ```
 
-**Note:** An active internet connection is required to
-retrieve financial data from Yahoo Finance.
+**Note:** An active internet connection is required to retrieve financial data from Yahoo Finance.
 
 ## Usage
 
@@ -93,6 +96,7 @@ Users are able to:
 3. View the financial comparison table.
 4. Choose whether to prioritize dividends.
 5. Review the stock scores, recommendation, and reasons.
+6. Choose whether to view a six-month stock performance comparison graph.
 
 ## Example Output
 
@@ -122,8 +126,12 @@ Reasons:
 - Higher Revenue Growth
 - Higher Dividend Yield
 
+Do you want to view stock performance? (yes/no): yes
+
 This comparison is for educational purposes only.
 ```
+### Stock Performance Chart
+<img width="476" height="406" alt="image" src="https://github.com/user-attachments/assets/e22fd31e-1395-4f9e-a9ce-3fec6fd29936" />
 
 **Note:** Financial metrics may change as Yahoo Finance
 updates its data.
@@ -144,10 +152,13 @@ updates its data.
 - [ ] Finalize project documentation.
 - [ ] Record project demonstration video.
 
+### Additional Schedule Feature
+
+- [x] Add financial charts and stock performance visualizations.
+
 ### Version 2.0 — Future Improvements
 
 - [ ] Develop an interactive website using Streamlit.
-- [ ] Add financial charts and stock performance visualizations.
 - [ ] Implement Monte Carlo simulations for portfolio risk analysis.
 
 ## Project Documentation
@@ -164,7 +175,9 @@ Version 1.0 (MVP) has been implemented and tested.
 The application successfully retrieves financial data,
 validates stock inputs, displays financial comparisons,
 and generates recommendations using a rules-based
-scoring system.
+scoring system. Optional six-month stock performance visualization 
+has been implemented using Matplotlib and merged into the main branch.
+
 
 Future improvements are listed in the Version 2.0 roadmap.
 
@@ -179,6 +192,7 @@ Future improvements are listed in the Version 2.0 roadmap.
 - Comparing companies from different industries may produce misleading recommendations.
 - The application requires positive trailing and forward P/E ratios.
 - Dividend yields above 20% are excluded as a precaution against potentially inaccurate financial data.
+- Historical stock performance is used for visualization only and does not influence the recommendation score.
 
 ## Demo
 
@@ -186,7 +200,7 @@ Video walkthrough coming soon.
 
 ## Disclaimer
 
-This application was being developed for educational purposes as part of CS 193 at Purdue University. Its recommendations are informational and should not be considered professional financial advice.
+This application was developed for educational purposes as part of CS 193 at Purdue University. Its recommendations are informational and should not be considered professional financial advice.
 
 ## Author
 
