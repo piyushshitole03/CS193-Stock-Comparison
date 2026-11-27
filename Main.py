@@ -1,4 +1,5 @@
 import yfinance as yf
+import matplotlib.pyplot as plt
 
 # STEP 1: Ask for two stocks and get their data
 while True:
@@ -148,4 +149,33 @@ else:
     print("No clear winner based on these metrics.")
 
 print("\nThis comparison is for educational purposes only.")
+
+# STEP 5: Stock Performance Visualization
+
+chart_choice = input("\nDo you want to view stock performance? (yes/no): ").strip().lower()
+
+if chart_choice == "yes":
+    try:
+        hist1 = stock1.history(period="6mo")
+        hist2 = stock2.history(period="6mo")
+
+        if hist1.empty or hist2.empty:
+            print("Historical stock data unavailable.")
+        else:
+            performance1 = hist1["Close"] / hist1["Close"].iloc[0] * 100
+            performance2 = hist2["Close"] / hist2["Close"].iloc[0] * 100
+
+            plt.plot(hist1.index, performance1, label=ticker1)
+            plt.plot(hist2.index, performance2, label=ticker2)
+
+            plt.title("6-Month Stock Performance Comparison")
+            plt.xlabel("Date")
+            plt.ylabel("Performance (Base = 100)")
+            plt.legend()
+            plt.grid()
+            plt.show()
+
+    except Exception:
+        print("Could not display stock performance chart.")
+
 
