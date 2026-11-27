@@ -27,7 +27,7 @@ My Minimum Viable Product (MVP) includes:
 
 ### System Architecture
 
-![Stock Comparison System Diagram](docs/System%20Diagram.jpg)
+![Stock Comparison System Diagram](docs/System-Diagram-Final.jpg)
 
 The system accepts two stock ticker symbols, retrieves their financial information from Yahoo Finance, compares the available metrics, and provides an investment recommendation based on predefined criteria. Users can also optionally view a six-month historical stock performance comparison.
 
